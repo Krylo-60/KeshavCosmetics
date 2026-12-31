@@ -12,12 +12,14 @@ public class KushuCosmeticsClient implements ClientModInitializer {
 
     public static final Identifier CAPE_ELECTRIC = Identifier.fromNamespaceAndPath(MOD_ID, "textures/cape_electric.png");
     public static final Identifier CAPE_MIDNIGHT = Identifier.fromNamespaceAndPath(MOD_ID, "textures/cape_midnight.png");
+    public static final Identifier CAPE_OBSIDIAN = Identifier.fromNamespaceAndPath(MOD_ID, "textures/cape_obsidian.png");
     public static final Identifier BADGE_FOUNDING = Identifier.fromNamespaceAndPath(MOD_ID, "textures/badge_founding.png");
 
     public static Identifier getActiveCape() {
         String c = KushuConfig.get().cape;
         if ("electric".equalsIgnoreCase(c)) return CAPE_ELECTRIC;
         if ("midnight".equalsIgnoreCase(c)) return CAPE_MIDNIGHT;
+        if ("obsidian".equalsIgnoreCase(c)) return CAPE_OBSIDIAN;
         return null;
     }
 
@@ -32,13 +34,14 @@ public class KushuCosmeticsClient implements ClientModInitializer {
                         .suggests((ctx, builder) -> {
                             builder.suggest("electric");
                             builder.suggest("midnight");
+                            builder.suggest("obsidian");
                             builder.suggest("none");
                             return builder.buildFuture();
                         })
                         .executes(ctx -> {
                             String style = StringArgumentType.getString(ctx, "style").toLowerCase();
-                            if (!style.equals("electric") && !style.equals("midnight") && !style.equals("none")) {
-                                ctx.getSource().sendFeedback(Component.literal("§b[Kushu] §fUse: §e/kushu cape electric §7| §emidnight §7| §enone"));
+                            if (!style.equals("electric") && !style.equals("midnight") && !style.equals("obsidian") && !style.equals("none")) {
+                                ctx.getSource().sendFeedback(Component.literal("§b[Kushu] §fUse: §e/kushu cape electric §7| §emidnight §7| §eobsidian §7| §enone"));
                                 return 0;
                             }
                             KushuConfig.get().cape = style;
