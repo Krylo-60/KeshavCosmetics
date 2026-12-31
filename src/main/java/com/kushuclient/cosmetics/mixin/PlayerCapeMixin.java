@@ -1,33 +1,34 @@
 package com.kushuclient.cosmetics.mixin;
 
 import com.kushuclient.cosmetics.KushuCosmeticsClient;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.util.SkinTextures;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.core.ClientAsset;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerSkin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(AbstractClientPlayerEntity.class)
+@Mixin(AbstractClientPlayer.class)
 public class PlayerCapeMixin {
-    @Inject(method = "getSkinTextures", at = @At("RETURN"), cancellable = true)
-    private void kushu$overrideCape(CallbackInfoReturnable<SkinTextures> cir) {
-        MinecraftClient mc = MinecraftClient.getInstance();
+    @Inject(method = "getSkin", at = @At("RETURN"), cancellable = true)
+    private void kushu$overrideCape(CallbackInfoReturnable<PlayerSkin> cir) {
+        Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        AbstractClientPlayerEntity self = (AbstractClientPlayerEntity) (Object) this;
-        if (!self.getUuid().equals(mc.player.getUuid())) return;
+        AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
+        if (!self.getUUID().equals(mc.player.getUUID())) return;
 
         Identifier cape = KushuCosmeticsClient.getActiveCape();
         if (cape == null) return;
 
-        SkinTextures old = cir.getReturnValue();
-        SkinTextures updated = new SkinTextures(
-            old.texture(),
-            old.textureUrl(),
-            cape,
-            cape,
+        PlayerSkin old = cir.getReturnValue();
+        ClientAsset.Texture capeAsset = new ClientAsset.ResourceTexture(cape, cape);
+        PlayerSkin updated = new PlayerSkin(
+            old.body(),
+            capeAsset,
+            capeAsset,
             old.model(),
             old.secure()
         );
