@@ -12,7 +12,7 @@ public class KushuConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("kushucosmetics.json");
 
-    public String cape = "electric"; // "electric" | "midnight" | "none"
+    public String cape = "electric";
     public boolean badgeEnabled = true;
 
     private static KushuConfig INSTANCE = new KushuConfig();
@@ -24,13 +24,9 @@ public class KushuConfig {
     public static void load() {
         if (Files.exists(PATH)) {
             try {
-                String json = Files.readString(PATH);
-                KushuConfig loaded = GSON.fromJson(json, KushuConfig.class);
-                if (loaded != null) {
-                    INSTANCE = loaded;
-                }
-            } catch (IOException ignored) {
-            }
+                KushuConfig loaded = GSON.fromJson(Files.readString(PATH), KushuConfig.class);
+                if (loaded != null) INSTANCE = loaded;
+            } catch (IOException ignored) {}
         } else {
             save();
         }
@@ -40,7 +36,6 @@ public class KushuConfig {
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(INSTANCE));
-        } catch (IOException ignored) {
-        }
+        } catch (IOException ignored) {}
     }
 }
