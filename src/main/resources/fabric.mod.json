@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "kushucosmetics",
+  "version": "${version}",
+  "name": "Kushu Cosmetics",
+  "description": "Free Founding Beta capes & badges for Kushu Client! Switch anytime with /kushu cape <electric|midnight|none>.",
+  "authors": ["Krishiv P B (Krylo)"],
+  "contact": {
+    "homepage": "https://www.krims-code.net/projects/kushu-store",
+    "sources": "https://github.com/Krylo-60/KushuCosmetics"
+  },
+  "license": "MIT",
+  "icon": "assets/kushucosmetics/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.kushuclient.cosmetics.KushuCosmeticsClient"
+    ]
+  },
+  "mixins": [
+    "kushucosmetics.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
