@@ -2,7 +2,7 @@ package com.kushuclient.cosmetics;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -26,9 +26,9 @@ public class KushuCosmeticsClient implements ClientModInitializer {
         KushuConfig.load();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-            dispatcher.register(ClientCommandManager.literal("kushu")
-                .then(ClientCommandManager.literal("cape")
-                    .then(ClientCommandManager.argument("style", StringArgumentType.word())
+            dispatcher.register(ClientCommands.literal("kushu")
+                .then(ClientCommands.literal("cape")
+                    .then(ClientCommands.argument("style", StringArgumentType.word())
                         .suggests((ctx, builder) -> {
                             builder.suggest("electric");
                             builder.suggest("midnight");
@@ -46,7 +46,7 @@ public class KushuCosmeticsClient implements ClientModInitializer {
                             ctx.getSource().sendFeedback(Component.literal("§b[Kushu] §fEquipped cape: §b" + style));
                             return 1;
                         })))
-                .then(ClientCommandManager.literal("status")
+                .then(ClientCommands.literal("status")
                     .executes(ctx -> {
                         KushuConfig cfg = KushuConfig.get();
                         ctx.getSource().sendFeedback(Component.literal(
