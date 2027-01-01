@@ -3,7 +3,7 @@
   "id": "kushucosmetics",
   "version": "${version}",
   "name": "Keshav Cosmetics",
-  "description": "Free Founding Beta capes & badges for Keshav Client! Switch anytime with /keshav cape <electric|midnight|obsidian|none>.",
+  "description": "Free Founding Beta capes & badges for Keshav Client! Switch anytime with /keshav cape <electric|midnight|none>.",
   "authors": ["Krishiv P B (Krylo)"],
   "contact": {
     "homepage": "https://www.krims-code.net/projects/kushu-store",
@@ -21,9 +21,9 @@
     "kushucosmetics.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18.0",
+    "fabricloader": ">=0.16.0",
     "minecraft": "~${minecraft_version}",
-    "java": ">=25",
+    "java": ">=21",
     "fabric-api": "*"
   }
 }
