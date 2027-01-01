@@ -27,8 +27,8 @@ public class KushuCosmeticsClient implements ClientModInitializer {
     public void onInitializeClient() {
         KushuConfig.load();
 
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-            dispatcher.register(ClientCommands.literal("kushu")
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            var keshavNode = dispatcher.register(ClientCommands.literal("keshav")
                 .then(ClientCommands.literal("cape")
                     .then(ClientCommands.argument("style", StringArgumentType.word())
                         .suggests((ctx, builder) -> {
@@ -41,23 +41,25 @@ public class KushuCosmeticsClient implements ClientModInitializer {
                         .executes(ctx -> {
                             String style = StringArgumentType.getString(ctx, "style").toLowerCase();
                             if (!style.equals("electric") && !style.equals("midnight") && !style.equals("obsidian") && !style.equals("none")) {
-                                ctx.getSource().sendFeedback(Component.literal("§b[Kushu] §fUse: §e/kushu cape electric §7| §emidnight §7| §eobsidian §7| §enone"));
+                                ctx.getSource().sendFeedback(Component.literal("§b[Keshav] §fUse: §e/keshav cape electric §7| §emidnight §7| §eobsidian §7| §enone"));
                                 return 0;
                             }
                             KushuConfig.get().cape = style;
                             KushuConfig.save();
-                            ctx.getSource().sendFeedback(Component.literal("§b[Kushu] §fEquipped cape: §b" + style));
+                            ctx.getSource().sendFeedback(Component.literal("§b[Keshav] §fEquipped cape: §b" + style));
                             return 1;
                         })))
                 .then(ClientCommands.literal("status")
                     .executes(ctx -> {
                         KushuConfig cfg = KushuConfig.get();
                         ctx.getSource().sendFeedback(Component.literal(
-                            "§b[Kushu Cosmetics] §fCape: §b" + cfg.cape + " §7| Badge: §b" + (cfg.badgeEnabled ? "Founding K" : "off")
+                            "§b[Keshav Cosmetics] §fCape: §b" + cfg.cape + " §7| Badge: §b" + (cfg.badgeEnabled ? "Founding K" : "off")
                         ));
                         return 1;
                     }))
-            )
-        );
+            );
+            // Keep /kushu as a legacy alias
+            dispatcher.register(ClientCommands.literal("kushu").redirect(keshavNode));
+        });
     }
 }
