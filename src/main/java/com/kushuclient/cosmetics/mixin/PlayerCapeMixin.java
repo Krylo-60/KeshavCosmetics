@@ -16,9 +16,12 @@ public class PlayerCapeMixin {
     @Inject(method = "getSkin", at = @At("RETURN"), cancellable = true)
     private void kushu$overrideCape(CallbackInfoReturnable<PlayerSkin> cir) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) return;
         AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
-        if (!self.getUUID().equals(mc.player.getUUID())) return;
+        java.util.UUID selfId = self.getUUID();
+        java.util.UUID accountId = mc.getUser() != null ? mc.getUser().getProfileId() : null;
+        boolean isMe = (mc.player != null && selfId.equals(mc.player.getUUID()))
+            || (accountId != null && selfId.equals(accountId));
+        if (!isMe) return;
 
         Identifier cape = KushuCosmeticsClient.getActiveCape();
         if (cape == null) return;
